@@ -904,7 +904,11 @@ Now we need to install opencv to this virtual environment. Use to following step
 
 As for the actual development, we recommend you to get familiar with \href{https://docs.opencv.org/3.4.5/}{OpenCV} (yes, the documentation is awful...). The `OpenCV-Python Tutorials' are a good place to start if you have not worked with OpenCV before.
 
-Before the course, we collected some example datasets on the Bebop. You can download these here: \url{https://brightspace.tudelft.nl/d2l/le/content/773729/viewContent/4441544/View}. Use \texttt{cv2.imread} to open the images and start experimenting.
+Before the course, we collected some example datasets on the Bebop: flights in the Cyberzoo and in Gazebo with the front and bottom camera, with the state of the drone for every image, the obstacle positions, and camera calibration images. They are on Hugging Face: \url{https://huggingface.co/datasets/mavlab-tudelft/ae4317_cyberzoo}. Download them with
+\begin{lstlisting}
+git clone https://huggingface.co/datasets/mavlab-tudelft/ae4317_cyberzoo
+\end{lstlisting}
+The README explains the folders and \texttt{tools/load\_flight.py} reads a flight with its state. Use \texttt{cv2.imread} to open the images and start experimenting. Note that the front camera images are stored rotated by 90\textdegree.
 
 \subsection{Testing in simulation}
 After developing and implementing your vision code as a Paparazzi module, you will want to test its behavior in a closed loop with the rest of the autopilot.
@@ -927,7 +931,7 @@ In the \coursebranch\  branch of Paparazzi, we have provided you with a collecti
 	\item \texttt{cyberzoo2019\_orange\_poles\_panels.world} - Cyberzoo with orange poles and metal panels, with traffic mats added on the ground to make `green detectors' harder to use...
 \end{itemize}
 
-The placement of the obstacles should roughly match that of the obstacles in the \href{https://surfdrive.surf.nl/files/index.php/s/68S6moWEIqCT14K}{real dataset}.
+The placement of the obstacles should roughly match that of the obstacles in the \href{https://huggingface.co/datasets/mavlab-tudelft/ae4317_cyberzoo}{real dataset}.
 
 The Gazebo world that is used by Paparazzi is specified in the flight plan, e.g. \\\texttt{conf/flight\_plans/tudelft/course\_orangeavoid\_cyberzoo.xml}:
 
